@@ -45,4 +45,5 @@ jobs:
           retention-days: 14
       - name: logs on failure
         if: failure()
-        run: docker compose logs --tail 200 artex | sed -E 's/(Setup token for the .setup page: )[0-9a-f]+/\1[masked]/'
+        run: |
+          docker compose logs --tail 200 artex | sed -E 's/(Setup token for the .setup page: )[0-9a-f]+/\1[masked]/'
