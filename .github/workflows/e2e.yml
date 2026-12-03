@@ -1,0 +1,48 @@
+name: e2e
+
+# Builds the real image, starts it with PostgreSQL on the runner and checks it.
+# Nothing is published: the stack listens on the runner's loopback only.
+on:
+  push:
+    branches: ["artex/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  stack:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      E2E_PASSWORD_FILE: ${{ github.workspace }}/../e2e-password
+    steps:
+      - uses: actions/checkout@v4
+      - name: environment
+        run: |
+          cp .env.example .env
+          sed -i "s/^POSTGRES_PASSWORD=.*/POSTGRES_PASSWORD=$(openssl rand -hex 24)/" .env
+      - name: build and start
+        run: docker compose up -d --build
+      - name: API smoke test
+        run: python3 scripts/e2e/smoke.py
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: install WebKit
+        if: ${{ !cancelled() }}
+        run: |
+          pip install playwright==1.55.0
+          playwright install --with-deps webkit
+      - name: iPhone check
+        if: ${{ !cancelled() }}
+        run: python scripts/e2e/iphone.py
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: iphone-screenshots
+          path: e2e-screenshots/
+          retention-days: 14
+      - name: logs on failure
+        if: failure()
+        run: docker compose logs --tail 200 artex | sed -E 's/(Setup token for the .setup page: )[0-9a-f]+/\1[masked]/'
