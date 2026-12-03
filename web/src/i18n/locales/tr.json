@@ -2761,5 +2761,14 @@
   "Task extended by +{minutes}m": "Görev süresi +{minutes} dk uzatıldı",
   "Extend failed: {error}": "Süre uzatma başarısız: {error}",
   "Extend task timeout by 15 minutes": "Görev zaman aşımını 15 dakika uzat",
-  "+15m": "+15dk"
+  "+15m": "+15dk",
+  "System health": "Sistem sağlığı",
+  "System status unavailable: {error}": "Sistem durumu alınamıyor: {error}",
+  "CPU": "CPU",
+  "Memory": "Bellek",
+  "Storage": "Depolama",
+  "Database": "Veritabanı",
+  "Offline": "Çevrimdışı",
+  "Uptime": "Çalışma süresi",
+  "Last checked: {time}": "Son kontrol: {time}"
 }

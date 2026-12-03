@@ -2761,5 +2761,14 @@
   "Task extended by +{minutes}m": "任务超时已延长 +{minutes} 分钟",
   "Extend failed: {error}": "延长失败：{error}",
   "Extend task timeout by 15 minutes": "将任务超时延长 15 分钟",
-  "+15m": "+15m"
+  "+15m": "+15m",
+  "System health": "系统健康",
+  "System status unavailable: {error}": "无法获取系统状态：{error}",
+  "CPU": "CPU",
+  "Memory": "内存",
+  "Storage": "存储",
+  "Database": "数据库",
+  "Offline": "离线",
+  "Uptime": "运行时间",
+  "Last checked: {time}": "上次检查：{time}"
 }

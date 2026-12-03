@@ -1902,3 +1902,18 @@ export interface ChatBridge {
   status: ChatBridgeStatus;
   updated_at?: string;
 }
+
+export interface SystemUsage {
+  used_bytes: number;
+  total_bytes: number;
+}
+
+// GET /api/system/status. null means the server could not measure the value.
+export interface SystemStatus {
+  checked_at: string;
+  uptime_seconds: number;
+  cpu_percent: number | null;
+  memory: SystemUsage | null;
+  disk: SystemUsage | null;
+  database: { up: boolean; latency_ms: number | null; size_bytes: number | null };
+}

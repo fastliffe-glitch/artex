@@ -91,6 +91,7 @@ import type {
   TamperHookInput,
   TamperHooksListResp,
   TamperHookVersion,
+  SystemStatus,
   Task,
   TaskArchive,
   TaskArchivePage,
@@ -284,6 +285,8 @@ export const api = {
       latest_version?: string;
       isolation?: { mode: "isolated" | "degraded"; reason?: string };
     }>("/health"),
+
+  systemStatus: () => get<SystemStatus>("/system/status"),
 
   // ---- auth ----
   authStatus: () => get<{ initialized: boolean }>("/auth/status"),
