@@ -43,3 +43,5 @@ justify it, and every autonomous action passes through scope rules, approval gat
   your own Anthropic/OpenAI-compatible endpoint, or a local Ollama.
 
 ---
+
+## Quick start
